@@ -12,14 +12,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 checkout scm
-                echo 'Source code checkout successful'
-            }
-        }
-
-        stage('Check Node.js') {
-            steps {
-                bat 'node --version'
-                bat 'npm --version'
+                echo 'GitHub source code checkout successful'
             }
         }
 
