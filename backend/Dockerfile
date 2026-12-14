@@ -1,6 +1,6 @@
 
 # ==========================================
-# Stage 1: Backend production dependencies
+# Backend production image
 # ==========================================
 
 FROM node:24-alpine
@@ -20,6 +20,11 @@ COPY frontend/package.json ./frontend/
 
 # Install production dependencies
 RUN npm ci --omit=dev
+
+# Remove npm and npx from runtime image
+RUN rm -rf /usr/local/lib/node_modules/npm \
+    /usr/local/bin/npm \
+    /usr/local/bin/npx
 
 # Copy backend application and database files
 COPY backend ./backend
