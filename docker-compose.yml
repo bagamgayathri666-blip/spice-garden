@@ -1,0 +1,31 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: spice-garden-backend:local
+    container_name: spice-garden-backend
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+    volumes:
+      - spice-garden-db:/app/db/data
+    expose:
+      - "4000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: spice-garden-frontend:local
+    container_name: spice-garden-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  spice-garden-db:
